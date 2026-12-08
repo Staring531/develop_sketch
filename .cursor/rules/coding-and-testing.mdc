@@ -1,0 +1,8 @@
+---
+description: After separate coding authorization, implement approved scope and the primary verification layer named in 09-test-strategy.md. Typecheck and source scans are not AC evidence.
+alwaysApply: false
+---
+
+# Coding and Testing Orchestration
+
+When the user authorizes implementation, or asks to code, add tests, or declare a feature/AC done: follow `docs/process/CODING_AND_TESTING.md`. Confirm separate coding authorization. Implement the primary layer `09-test-strategy.md` names for each claimed AC in the same task. Typecheck, lint, and source scans are auxiliary. Report `RUN` / `NOT RUN` / `FAIL` with evidence. Do not invent a private test plan or mark work done while the primary layer is `NOT RUN`.
