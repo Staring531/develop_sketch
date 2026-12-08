@@ -31,13 +31,14 @@ flowchart TD
   D1["产品发现"] --> G1["需求基线 Gate<br/>Requirements Reviewer"]
   G1 --> G2["PRD 草稿 Gate<br/>PRD Quality Auditor"]
   G2 --> A1["用户批准 PRD"]
-  A1 --> T0["技术设计"]
+  A1 --> U2["UI/UX 第 0–2 阶段：Gate 1 页面集"]
+  U2 --> T0["技术设计"]
   T0 --> G3["架构基线 Gate<br/>Technical Design Reviewer"]
   G3 --> G4["详细设计评审 Gate<br/>Technical Design Reviewer"]
   G4 --> A2["用户批准技术设计"]
   A2 --> P1["实现计划"]
   P1 --> A3["用户确认计划"]
-  A3 --> U0["UI/UX 第 0–7 阶段"]
+  A3 --> U0["UI/UX 第 3–7 阶段"]
   U0 --> G5["UI/UX 设计评审 Gate"]
   G5 --> A4["用户批准 UI/UX 与计划增量"]
   A4 --> A5{"编码授权？"}
@@ -66,7 +67,7 @@ flowchart TD
 
 | 批准 | 解锁 | 不解锁 |
 |---|---|---|
-| PRD | 技术设计 | 代码、UI/UX、部署 |
+| PRD | UI 方向（第 0–2 阶段），然后技术设计 | 代码、部署 |
 | 技术设计 | 实现计划 | 代码、部署 |
 | 实现计划 | UI/UX 设计 | 代码、部署 |
 | UI/UX 及计划增量 | 交接 | 代码、部署 |
@@ -93,7 +94,7 @@ flowchart TD
 
 **UI/UX**（`docs/ui-ux/<产品>/` 或 `.../<切片>/`）
 
-- `00`–`15`，见 `UI_UX_DESIGN.md` §7
+- `00`–`13`，见 `UI_UX_DESIGN.md` §7
 - `tokens/design-tokens.json`
 - `previews/`：关卡 1 可打开页面集、关卡 2 组件标本
 - `previews/hifi/index.html` 目录 + 标本（阶段 5）；用 HTTP 提供（`UI_UX_DESIGN.md` 第 10 节）

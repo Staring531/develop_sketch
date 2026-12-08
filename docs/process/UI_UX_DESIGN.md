@@ -1,13 +1,13 @@
 # UI/UX Design Workflow
 
-> Version: 3.1.0  
+> Version: 3.2.0  
 > Status: Active workflow definition  
 > Scope: UI/UX specification for one approved product PRD; not application implementation. Applies to every product and project in this repository and to every new project started from this workflow (section 8).  
 > Design approach: System-First, brief-led, and evidence-checked. Each product records its own visual brief and reference sources in `09-visual-references.md`.
 
 ## 1. Authority, activation, and startup
 
-Activate only after the PRD and Technical Design are approved and the Implementation Plan exists. The user must explicitly request UI/UX work. Every participating agent first reads `docs/process/DEVELOPMENT_WORKFLOW.md`, `AGENTS.md`, this file, approved PRD/Decision Log, Technical Design/reviews, Implementation Plan, and relevant repository/package documentation.
+Activate in two parts. Stages 0–2 start after the PRD is approved, before Technical Design; they read no Technical Design or Implementation Plan. Stages 3–9 start only after the Technical Design is approved and the user has confirmed the Implementation Plan. If the Technical Design changes what a Gate 1 page can show, revise the page set and ask for **V** again. The user must explicitly request UI/UX work. Every participating agent first reads `docs/process/DEVELOPMENT_WORKFLOW.md`, `AGENTS.md`, this file, approved PRD/Decision Log, (for Stages 3–9) Technical Design/reviews and Implementation Plan, and relevant repository/package documentation.
 
 Authority order: approved PRD (behavior and scope) → approved Technical Design (architecture and technical contracts) → confirmed Implementation Plan (task sequencing) → user-approved UI/UX decisions (presentation and interaction only).
 
@@ -69,7 +69,7 @@ Define navigation, role-aware destinations, journeys, entry/exit conditions, app
 
 **Directions.** Propose at least two directions. They differ in layout posture, density, and expressiveness, not only in the reference site. At least one direction is contemporary and expressive in its use of hierarchy, surface, and color. No reference family is the default. For each direction record the reference source and attribution, the observable characteristics adopted, and the brand elements and foreign objects excluded. Cover density, hierarchy, layout posture, typography direction, color strategy, iconography, surfaces, and interaction tone.
 
-**Page set.** Before approval, each direction includes an openable page set that uses fields the approved product actually returns:
+**Page set.** Before approval, each direction includes an openable page set that uses fields the approved PRD defines:
 1. the primary working screen;
 2. an entry or form screen (sign-in, create, or edit);
 3. a state-heavy screen or panel that shows failure, destructive, empty, and pending or success states;
@@ -211,10 +211,12 @@ flowchart TD
 ```
 
 1. After Stage 4, enumerate every in-scope screen ID and every state `12` requires a specimen for.
-2. Write one static HTML file per specimen under `previews/hifi/`. Use fields the approved product returns. No application code, no `apps/` routes.
+2. Write one static HTML file per specimen under `previews/hifi/`. Use fields the approved PRD and Technical Design define. No application code, no `apps/` routes.
 3. Write `hifi/index.html` **last**, listing only files that exist. Keep a `previews/README.md` with the serve command.
 4. From `previews/`: `python3 -m http.server 8765` (or another static server on that port). Root is `previews/`, so the approved Gate 1 direction, gallery, and hi-fi share one origin.
 5. **Visual stop** (Stage 5 complete, and again at Stage 8): put the live URL in the **same** chat message as the question. Capture Stage 6 screenshots from those HTTP URLs, never `file://`.
+
+When the user cannot reach the agent's localhost (cloud or remote sessions), serve the same `previews/` root at an access-restricted URL the user can open (port forward, tunnel, or private preview) and paste that URL wherever this workflow names `127.0.0.1:8765`. Never publish it openly without the user's authorization. All other visual-stop rules are unchanged.
 
 Default review URL: **`http://127.0.0.1:8765/hifi/index.html`**. Gate 1 uses `http://127.0.0.1:8765/direction-<id>/`.
 

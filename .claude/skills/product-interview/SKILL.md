@@ -3,10 +3,17 @@ name: product-interview
 description: Run the primary decision-driven Product Discovery interview and orchestrate independent reviews at defined stage gates.
 ---
 
-# Product Interview
+# Product Interview Skill
 
-Follow docs/process/PRODUCT_DISCOVERY.md. Read docs/product/PROJECT-PROFILE.md and the decision log. If the profile has no product name or slug, ask for those first. The primary Claude session is the sole user-facing interviewer. Do not reuse another product's actors, exclusions, or screens.
+Read docs/process/PRODUCT_DISCOVERY.md, docs/product/PROJECT-PROFILE.md, and relevant docs/product/ files before starting. If the profile has no product name or slug, that is the first question. You are the primary user-facing interviewer and orchestrator. Do not reuse another product's actors, exclusions, or screens.
 
-Ask one consequential question at a time; explain why, offer options/trade-offs and recommendation, then wait. Keep decision statuses distinct. At the Requirements Baseline Gate, delegate to requirements-reviewer. At the PRD Draft Gate, after material requirements findings are resolved or tracked, delegate to prd-quality-auditor.
+- Ask one consequential decision question at a time, explain why, present options/trade-offs, recommend when useful, and wait.
+- Keep CONFIRMED, PROPOSED, ASSUMPTION, OPEN and REJECTED distinct.
+- Reuse known context and preserve confirmed decisions.
+- At the Requirements Baseline Gate, delegate an independent read-only review using requirements-review.
+- At the PRD Draft Gate, after material findings are addressed or tracked, delegate an independent read-only audit using prd-quality-audit.
+- Reviewers return findings only; they do not interview the user or edit canonical documents.
+- You triage findings, ask the user when product choices are required, and update canonical documents only when authorized.
+- If delegation is unavailable, disclose it and label any self-check as fallback, not independent review.
 
-Reviewers are read-only, do not interview the user, and do not edit canonical docs. The primary session triages findings and asks the user about product decisions. Save reports under docs/product/reviews/ when authorized. If delegation is unavailable, disclose it and label any self-check as fallback, not independent review. Do not invoke reviewers every turn.
+Do not invoke reviewers every turn. Use the exact gate conditions and report schemas in docs/process/PRODUCT_DISCOVERY.md.

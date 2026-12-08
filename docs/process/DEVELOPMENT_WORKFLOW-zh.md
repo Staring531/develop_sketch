@@ -1,6 +1,6 @@
 # Agent 主开发流程
 
-> 版本：1.4.0  
+> 版本：1.5.0  
 > 状态：从本仓库启动的任意新项目的权威流程草图  
 > 适用对象：使用本草图的项目中所有 AI 编码、规划、设计、评审和文档 Agent
 
@@ -16,17 +16,26 @@
 
 如果用户明确要求执行后续阶段任务，必须先核实其前置条件。缺少前置条件或批准状态不明确时，应停在安全边界，提出一个关键澄清问题或说明缺失的审批门槛。不要无意义地重复已经完成的阶段。
 
+## 1A. 变更分级（先判断）
+
+**小改动**——以下全部成立：修 bug、重构、文案或样式微调、工具链改动；不增加产品行为；不改公开 API、持久化数据、认证、权限、密钥或部署；不新增依赖。
+
+路径：说明改什么、如何验证 → 用户授权修改代码 → 实现 → 报告实际跑过什么。不需要 PRD、技术设计、UI/UX 包和评审 Gate，只需阅读第 1、1A 节和第 4 节「授权与修改边界」。部署仍需单独授权。
+
+**完整生命周期**——其余一切，包括每个新产品。过程中任一条件不再成立，停下并转入完整流程。拿不准时问用户属于哪一级。
+
 ## 2. 端到端开发生命周期
 
 必须遵循以下顺序：
 
 1. **Product Discovery（产品发现）**——明确用户需求、业务规则、MVP 范围、需求和验收标准。
 2. **PRD Approval（PRD 批准）**——用户明确批准产品基线。
-3. **Technical Design（技术设计）**——调研仓库，形成技术需求、架构、领域/数据/应用设计、安全、一致性、错误处理和测试策略。
+2A. **UI 方向**（有界面的产品）——UI/UX 第 0–2 阶段：就绪分析、信息架构与流程、视觉简报、Gate 1 可打开页面集，以 **V** 批准。放在技术设计之前，让页面暴露的问题还能低成本地改数据模型和接口。
+3. **Technical Design（技术设计）**——调研仓库，形成技术需求、架构、领域/数据/应用设计、安全、一致性、错误处理和测试策略。须阅读已批准的 Gate 1 页面集。
 4. **Technical Design Approval（技术设计批准）**——用户明确批准完整技术设计。
 5. **Implementation Planning（实施规划）**——把已批准设计拆解为有顺序的 Epic/Task、依赖、里程碑和验证工作。规划不等于实施授权。
 6. **Implementation Plan Review（实施计划审阅/基线确认）**——向用户呈现计划、依赖、风险和假设。只有用户明确确认后，才能将计划标记为已批准；Agent 生成计划本身不构成批准。
-7. **UI/UX Design（界面与体验设计）**——PRD 和 Technical Design 已批准且实施计划存在后，依次完成就绪分析；信息架构、用户流程和页面清单；经用户确认的视觉方向；Design Tokens 和组件系统；线框、页面规格、高保真视觉及交互规格；设计系统/视觉验证和独立评审。
+7. **UI/UX Design（界面与体验设计）**——UI/UX 第 3–7 阶段，在技术设计获批且用户确认实施计划之后：Design Tokens 和组件系统；线框、页面规格、高保真视觉及交互规格；设计系统/视觉验证和独立评审。
 8. **UI/UX Approval & Implementation Readiness（UI/UX 批准与实施就绪）**——验证需求追溯、设计/技术一致性、设计系统符合性、评审 findings、无障碍/状态覆盖和计划对齐。用户明确批准设计及任何计划变更。
 9. **Implementation Authorization（实施授权）**——必须另行取得用户明确的应用代码修改授权。PRD、Technical Design、Implementation Plan 或 UI/UX Design 获批都不代表编码授权。
 10. **Coding & Testing（编码与测试）**——只实现已批准的范围和设计，并在 `09-test-strategy.md` 指定的主验证层上测试（`docs/process/CODING_AND_TESTING.md`）。
@@ -39,7 +48,8 @@ flowchart TD
   A["1. 产品发现<br/>Product Interviewer"] --> B["需求基线门槛<br/>Requirements Reviewer"]
   B --> C["PRD 草案门槛<br/>PRD Quality Auditor"]
   C --> D["2. 用户批准 PRD"]
-  D --> E["3. 技术设计<br/>Technical Designer"]
+  D --> D2["2A. UI 方向与 Gate 1 页面集<br/>（无界面则跳过）"]
+  D2 --> E["3. 技术设计<br/>Technical Designer"]
   E --> F["架构基线评审<br/>Technical Design Reviewer"]
   F --> G["详细设计评审<br/>Technical Design Reviewer"]
   G --> H["4. 用户批准 Technical Design"]
@@ -63,9 +73,10 @@ flowchart TD
 | 阶段 | 权威说明 | 启动/进入条件 |
 |---|---|---|
 | Product Discovery | `docs/process/PRODUCT_DISCOVERY.md` | 用户要求探索/定义产品需求或行为 |
-| Technical Design | `docs/process/TECHNICAL_DESIGN.md` | 用户已明确批准 PRD |
+| UI 方向（UI/UX 第 0–2 阶段） | `docs/process/UI_UX_DESIGN.md` | 用户已批准 PRD；产品有界面 |
+| Technical Design | `docs/process/TECHNICAL_DESIGN.md` | PRD 已批准；有界面时 Gate 1 页面集已批准 |
 | Implementation Planning | `docs/process/TECHNICAL_DESIGN.md` 和 `docs/technical/<product-slug>/10-implementation-plan.md` | 用户明确批准完整 Technical Design |
-| UI/UX Design | `docs/process/UI_UX_DESIGN.md` | PRD、Technical Design 已批准，且实施计划已存在 |
+| UI/UX Design（第 3–9 阶段） | `docs/process/UI_UX_DESIGN.md` | Technical Design 已批准；用户已确认实施计划 |
 | Coding & Testing | `docs/process/CODING_AND_TESTING.md` | 用户另行明确授权实施 |
 
 执行某一阶段前，必须完整阅读对应阶段文件及相关评审报告、决策记录，并遵循其中更严格的约束。
@@ -111,6 +122,10 @@ flowchart TD
 - 视觉质量以渲染结果为准：窄视口和宽视口的截图，以及测量得到的对比度。Token 校验、lint、类型检查、测试和文字描述是必要的，但永远不能证明视觉质量。缺少渲染证据属于 NOT RUN，不是 PASS。UI/UX 标本审查使用 HTTP hub（`docs/process/UI_UX_DESIGN.md` 第 10 节）。前面生命周期 Gate 用的字母 **A** 表示继续流水线，不是视觉批准。视觉停下轮使用选项 **V**，并须在同一条消息里贴上 `http://127.0.0.1:8765/hifi/index.html`（或 Gate 1 方向 URL）。
 - 行为验证以 `docs/technical/<product-slug>/09-test-strategy.md` 为每条 AC 指定的主验证层为准。类型检查、lint 和源码扫描是必要的，但永远不能单独成立一条 AC。缺该层属于 `NOT RUN`，不是 `PASS`。见 `docs/process/CODING_AND_TESTING.md`。
 - 项目不得跳过或削弱阶段文件的要求，除非有用户已批准并记录的偏差。
+
+### 机器检查
+- `scripts/process/guard.py`（Claude Code `PreToolUse` hook）：除非用户创建了 `.process/coding-authorized`，否则拦截文件工具向 `docs/` 和根目录 Markdown 之外写入。该文件只由用户创建或删除。它拦不住 shell 命令和其他工具，只是护栏，不是沙箱。
+- `scripts/process/check.py`（CI）：PRD 验收标准在 `09-test-strategy.md` 中没有恰好一个主验证层，或 skill 镜像不一致时失败。
 
 ## 5. Gate 与批准状态
 

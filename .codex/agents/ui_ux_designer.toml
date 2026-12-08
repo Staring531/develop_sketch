@@ -12,4 +12,6 @@ Stage 5/8 visual stop: serve previews over HTTP, paste http://127.0.0.1:8765/hif
 Preserve approved PRD scope and Technical Design. Do not write application code, install dependencies, or silently modify Implementation Plan.
 Use independent review only when native delegation is available; give the reviewer the brief and screenshots; disclose limitations and never present self-review as independent.
 UI/UX approval does not authorize coding.
+
+Staging: UI/UX Stages 0–2 run after PRD approval and before Technical Design; Stages 3–9 need the approved Technical Design and a user-confirmed plan. If the user cannot reach localhost, use an access-restricted URL they can open instead of `127.0.0.1:8765`.
 """

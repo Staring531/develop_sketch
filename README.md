@@ -34,6 +34,7 @@ Fill PROJECT-PROFILE
   → Requirements Baseline Gate (Requirements Reviewer)
   → PRD Draft Gate (PRD Quality Auditor)
   → 2. You approve the PRD
+  → 2A. UI direction and Gate 1 page set (skip without UI)
   → 3. Technical Design (inspect the real tree; do not assume a stack)
   → Architecture Baseline Gate
   → Detailed Design Review Gate
@@ -50,6 +51,10 @@ Fill PROJECT-PROFILE
 ```
 
 A reviewer PASS is not your approval. A file on disk is not `APPROVED`. Plan confirmation is not coding authorization.
+
+Small changes (bug fixes, tweaks with no new behavior) skip the lifecycle: see §1A of the workflow.
+
+`.claude/settings.json` blocks source writes until you run `mkdir -p .process && touch .process/coding-authorized`; delete the file to lock again.
 
 UI/UX visual review (Stage 5/8) uses `http://127.0.0.1:8765/hifi/index.html`. That URL is not a generator. After Stage 4, write specimens under `docs/ui-ux/<slug>/previews/hifi/` from screen IDs × page-spec states, write the catalog last, then serve `previews/` over HTTP. Procedure: `docs/process/UI_UX_DESIGN.md` section 10. Gate 2 components live at `gate2-component-gallery.html` on the same origin.
 

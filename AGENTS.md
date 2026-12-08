@@ -1,9 +1,9 @@
 # Agent Entry Point and Engineering Guardrails
 
 ## Mandatory workflow startup
-**Before any repository task, read `docs/process/DEVELOPMENT_WORKFLOW.md` in full.** It is the single source of truth for the repository-wide development lifecycle, stage order, approval gates, agent responsibilities, scope boundaries, and authorization rules. Chinese reference: `docs/process/DEVELOPMENT_WORKFLOW-zh.md`.
+**Before any repository task, read `docs/process/DEVELOPMENT_WORKFLOW.md` §1 and §1A and decide the change tier.** A small change (§1A) follows the short path there. Everything else requires reading that file in full. It is the single source of truth for the development lifecycle, stage order, approval gates, agent responsibilities, scope boundaries, and authorization rules. Chinese reference: `docs/process/DEVELOPMENT_WORKFLOW-zh.md`.
 
-Then:
+For the full lifecycle, then:
 1. Identify the user's requested outcome and explicitly authorized actions.
 2. Read `docs/product/PROJECT-PROFILE.md`. If product name or slug is empty, do not invent them.
 3. Determine the current lifecycle stage from documented user approvals and canonical artifacts.
@@ -35,7 +35,8 @@ This repository is a process sketch. A new project starts at Product Discovery u
 ## Tooling and skill locations
 - Shared Codex-compatible skills: `.agents/skills/`
 - Claude workflows: `.claude/skills/`
-- Tool-specific agent definitions: `.cursor/agents/` and `.claude/agents/`
+- Tool-specific agent definitions: `.cursor/agents/`, `.claude/agents/`, and `.codex/agents/`
+- `.agents/skills/` is the source for shared skills. After editing one, run `python3 scripts/process/check.py --sync`; do not edit the `.claude/skills/` copy.
 - Skills define reusable procedures; they are not automatically isolated subagents.
 - Reviewer roles require real native delegation and tool-level read-only controls where available. Prompt-only restrictions are not a security sandbox.
 
