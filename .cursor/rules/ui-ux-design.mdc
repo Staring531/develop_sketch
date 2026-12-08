@@ -20,3 +20,5 @@ When asked to start or continue UI/UX Design:
 13. Stage 6 requires rendered screenshots at a narrow and a wide viewport, measured contrast ratios, and a brief-fit check. Missing evidence is NOT RUN, never PASS. Runtime screenshot comparison of the implementation with the Gate 1 page set requires implementation authorization and belongs to Coding & Testing.
 14. Serve specimens over HTTP from `previews/` (`http://127.0.0.1:8765/hifi/index.html`). Hub catalogs `03-screen-inventory.md` IDs × `12-page-specifications.md` states. Visual-stop uses option **V**; do not offer **A** / 继续 as the recommended reply. `file://` and “files exist” are not the review surface (`UI_UX_DESIGN.md` §10).
 15. UI/UX approval does not authorize coding; wait for separate explicit authorization.
+
+Staging: UI/UX Stages 0–2 run after PRD approval and before Technical Design; Stages 3–9 need the approved Technical Design and a user-confirmed plan. If the user cannot reach localhost, use an access-restricted URL they can open instead of `127.0.0.1:8765`.

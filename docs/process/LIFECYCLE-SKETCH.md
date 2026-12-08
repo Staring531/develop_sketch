@@ -31,13 +31,14 @@ flowchart TD
   D1["Product Discovery"] --> G1["Requirements Baseline Gate<br/>Requirements Reviewer"]
   G1 --> G2["PRD Draft Gate<br/>PRD Quality Auditor"]
   G2 --> A1["User approves PRD"]
-  A1 --> T0["Technical Design"]
+  A1 --> U2["UI/UX Stages 0–2: Gate 1 page set"]
+  U2 --> T0["Technical Design"]
   T0 --> G3["Architecture Baseline Gate<br/>Technical Design Reviewer"]
   G3 --> G4["Detailed Design Review Gate<br/>Technical Design Reviewer"]
   G4 --> A2["User approves Technical Design"]
   A2 --> P1["Implementation Plan"]
   P1 --> A3["User confirms plan"]
-  A3 --> U0["UI/UX Stages 0–7"]
+  A3 --> U0["UI/UX Stages 3–7"]
   U0 --> G5["UI/UX Design Review Gate"]
   G5 --> A4["User approves UI/UX + plan delta"]
   A4 --> A5{"Coding authorization?"}
@@ -66,7 +67,7 @@ Two kinds. Extract both.
 
 | Approval | Unlocks | Does not unlock |
 |---|---|---|
-| PRD | Technical Design | Code, UI/UX, deploy |
+| PRD | UI direction (Stages 0–2), then Technical Design | Code, deploy |
 | Technical Design | Implementation Planning | Code, deploy |
 | Implementation Plan | UI/UX Design | Code, deploy |
 | UI/UX + any plan delta | Handoff | Code, deploy |
@@ -93,7 +94,7 @@ Keep file names. Put each product or slice in its own folder.
 
 **UI/UX** (`docs/ui-ux/<product>/` or `.../<slice>/`)
 
-- `00`–`15` as in `UI_UX_DESIGN.md` §7
+- `00`–`13` as in `UI_UX_DESIGN.md` §7
 - `tokens/design-tokens.json`
 - `previews/` openable page set (Gate 1) and component gallery (Gate 2)
 - `previews/hifi/index.html` catalog + specimens (Stage 5); serve over HTTP (§10 of `UI_UX_DESIGN.md`)

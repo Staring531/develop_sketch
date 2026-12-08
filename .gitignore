@@ -7,3 +7,5 @@ build/
 !.env.example
 *.log
 .server.pid
+.process/
+__pycache__/

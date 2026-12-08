@@ -34,6 +34,7 @@
   → 需求基线 Gate（Requirements Reviewer）
   → PRD 草稿 Gate（PRD Quality Auditor）
   → 2. 你批准 PRD
+  → 2A. UI 方向与 Gate 1 页面集（无界面则跳过）
   → 3. 技术设计（先看真实仓库，不假定技术栈）
   → 架构基线 Gate
   → 详细设计评审 Gate
@@ -50,6 +51,10 @@
 ```
 
 评审人 PASS 不是你的批准。磁盘上有文件不是 `APPROVED`。确认计划不是编码授权。
+
+小改动（修 bug、不增加行为的微调）不走完整生命周期：见主流程第 1A 节。
+
+`.claude/settings.json` 会拦截源码写入，直到你执行 `mkdir -p .process && touch .process/coding-authorized`；删除该文件即重新上锁。
 
 UI/UX 视觉审查（阶段 5/8）使用 `http://127.0.0.1:8765/hifi/index.html`。这个地址不是生成器。阶段 4 之后，按屏幕 ID × 页面规格状态在 `docs/ui-ux/<slug>/previews/hifi/` 写标本，最后写目录页，再用 HTTP 提供 `previews/`。细则：`docs/process/UI_UX_DESIGN.md` 第 10 节。Gate 2 组件在同一源的 `gate2-component-gallery.html`。
 

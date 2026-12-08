@@ -1,10 +1,12 @@
 # Technical Design Workflow
 
-> Version: 1.1.1  
+> Version: 1.2.0  
 > Status: Active workflow definition  
 > Scope: Technical design for the user-approved PRD; not application implementation.
 
 ## Purpose and activation
+
+For a product with a UI, Technical Design also requires the approved Gate 1 page set (`UI_UX_DESIGN.md` Stage 2); read it as evidence for data and interface design.
 
 Translate the approved product baseline into a traceable, implementable technical design. Activate after the user approves the PRD and asks to begin technical design.
 
@@ -76,6 +78,8 @@ Create a traceability matrix mapping each applicable PRD requirement/acceptance 
 - unresolved questions and risk.
 
 Do not invent technical requirements that imply new user-visible behavior.
+
+Give each acceptance criterion an ID of the form `AC-001` in the PRD. In `09`, map it in a table row `| AC-001 | <layer> | ... |`, where `<layer>` is one of `domain/unit`, `contract/integration`, `ui-interaction`, `schema/migration`, `not-automated`. CI checks this.
 
 ### Stage 2 — Architecture Baseline
 

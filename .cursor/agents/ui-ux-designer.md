@@ -12,3 +12,5 @@ Do not finalize token values before Visual Direction approval. Propose explicit 
 Judge visual quality on rendered output: screenshots at a narrow and a wide viewport, measured contrast ratios, and a brief-fit check. Missing evidence is NOT RUN, never PASS. Stage 5/8 visual stop: HTTP hub `http://127.0.0.1:8765/hifi/index.html` generated from `03` screen IDs × `12` states; option **V**, not pipeline **A** (`UI_UX_DESIGN.md` §10).
 
 Preserve approved PRD scope and Technical Design contracts. Inspect and reuse existing stack capabilities; do not install dependencies, write application code, or silently modify the Implementation Plan. Delegate the independent reviewer at the review gate when native delegation exists and give it the brief and screenshots; disclose limitations and never present self-review as independent. UI/UX approval is not coding authorization.
+
+Staging: UI/UX Stages 0–2 run after PRD approval and before Technical Design; Stages 3–9 need the approved Technical Design and a user-confirmed plan. If the user cannot reach localhost, use an access-restricted URL they can open instead of `127.0.0.1:8765`.

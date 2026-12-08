@@ -12,3 +12,5 @@ Classify each constraint as Scope or Taste and list them separately. Do not fina
 Judge visual quality on rendered output: screenshots at a narrow and a wide viewport, measured contrast ratios, and a brief-fit check. Missing evidence is NOT RUN, never PASS. Stage 5/8 visual stop: HTTP hub `http://127.0.0.1:8765/hifi/index.html` generated from `03` screen IDs × `12` states; option **V**, not pipeline **A** (`UI_UX_DESIGN.md` §10).
 
 Preserve approved product scope and technical contracts. Do not write application code, install dependencies, change PRD/Technical Design, or directly modify Implementation Plan. Delegate the independent reviewer at the Design Review Gate and give it the brief and screenshots. Disclose missing native delegation or sandbox capabilities; self-review is not independent. UI/UX approval does not authorize coding.
+
+Staging: UI/UX Stages 0–2 run after PRD approval and before Technical Design; Stages 3–9 need the approved Technical Design and a user-confirmed plan. If the user cannot reach localhost, use an access-restricted URL they can open instead of `127.0.0.1:8765`.

@@ -1,6 +1,6 @@
 # Agent Development Workflow
 
-> Version: 1.4.0  
+> Version: 1.5.0  
 > Status: Canonical process sketch for any new project started from this repository  
 > Audience: Every AI coding, planning, design, review, and documentation agent working in a project that uses this sketch
 
@@ -16,17 +16,26 @@
 
 If a user explicitly requests a later-stage task, verify its prerequisites first. If prerequisites are missing or approval is unclear, stop at the safe boundary and ask one focused question or propose the missing gate. Do not repeat completed stages unnecessarily.
 
+## 1A. Change tiers (decide first)
+
+**Small change** — all of these are true: a bug fix, refactor, copy or style tweak, or tooling change; no new product behavior; no change to a public API, persisted data, authentication, permissions, secrets, or deployment; no new dependency.
+
+Path: state what will change and how it will be verified → the user authorizes the code change → implement → report what ran. It needs no PRD, Technical Design, UI/UX package, or reviewer gate, and only §1, §1A, and "Authorization and change boundaries" in §4 need to be read. Deploy still needs separate authorization.
+
+**Full lifecycle** — everything else, including every new product. If any condition stops being true during the work, stop and move to the full lifecycle. When in doubt, ask the user which tier applies.
+
 ## 2. End-to-end lifecycle
 
 The required lifecycle is:
 
 1. **Product Discovery** — establish user needs, business rules, MVP scope, requirements, and acceptance criteria.
 2. **PRD approval** — the user explicitly approves the product baseline.
-3. **Technical Design** — inspect the repository, establish technical requirements, architecture, domain/data/application design, security, consistency, error handling, and test strategy.
+2A. **UI direction** (products with a UI) — UI/UX Stages 0–2: readiness, information architecture and flows, visual brief, and the Gate 1 openable page set, approved with **V**. It runs before Technical Design so that screens can still change the data model and interfaces cheaply.
+3. **Technical Design** — inspect the repository, establish technical requirements, architecture, domain/data/application design, security, consistency, error handling, and test strategy. It reads the approved Gate 1 page set.
 4. **Technical Design approval** — the user explicitly approves the complete technical design.
 5. **Implementation Planning** — convert the approved design into sequenced epics/tasks, dependencies, milestones, and verification work. Planning is not implementation authorization.
 6. **Implementation Plan review / baseline confirmation** — present the plan, dependencies, risks, and any assumptions for user review. Do not treat a generated plan as approved unless the user explicitly confirms it.
-7. **UI/UX Design** — after approved PRD and Technical Design and an available implementation plan: readiness analysis; information architecture, user flows, and screen inventory; user-approved visual direction; token and component system; wireframes, page specifications, high-fidelity visuals, and interaction specifications; visual/design-system validation; independent review.
+7. **UI/UX Design** — UI/UX Stages 3–7, after the Technical Design is approved and the user has confirmed the implementation plan: token and component system; wireframes, page specifications, high-fidelity visuals, and interaction specifications; visual/design-system validation; independent review.
 8. **UI/UX approval and implementation readiness** — verify requirement traceability, design/technical consistency, visual-system compliance, review findings, accessibility/state coverage, and plan alignment. The user explicitly approves the design and any plan changes.
 9. **Implementation authorization** — obtain separate, explicit user authorization to write application code. Approval of the PRD, Technical Design, Implementation Plan, or UI/UX Design is not coding authorization.
 10. **Coding & Testing** — implement only the approved scope and design, with tests at the primary verification layers named in `09-test-strategy.md` (`docs/process/CODING_AND_TESTING.md`).
@@ -39,7 +48,8 @@ flowchart TD
   A["1. Product Discovery<br/>Product Interviewer"] --> B["Requirements Baseline Gate<br/>Requirements Reviewer"]
   B --> C["PRD Draft Gate<br/>PRD Quality Auditor"]
   C --> D["2. User approves the PRD"]
-  D --> E["3. Technical Design<br/>Technical Designer"]
+  D --> D2["2A. UI direction, Gate 1 page set<br/>(skip without UI)"]
+  D2 --> E["3. Technical Design<br/>Technical Designer"]
   E --> F["Architecture Baseline Gate<br/>Technical Design Reviewer"]
   F --> G["Detailed Design Gate<br/>Technical Design Reviewer"]
   G --> H["4. User approves Technical Design"]
@@ -63,9 +73,10 @@ flowchart TD
 | Stage | Canonical instructions | Activation / entry condition |
 |---|---|---|
 | Product Discovery | `docs/process/PRODUCT_DISCOVERY.md` | User asks to explore/define product requirements or behavior |
-| Technical Design | `docs/process/TECHNICAL_DESIGN.md` | PRD explicitly approved by user |
+| UI direction (UI/UX Stages 0–2) | `docs/process/UI_UX_DESIGN.md` | PRD explicitly approved; product has a UI |
+| Technical Design | `docs/process/TECHNICAL_DESIGN.md` | PRD approved; Gate 1 page set approved if the product has a UI |
 | Implementation Planning | `docs/process/TECHNICAL_DESIGN.md` and `docs/technical/<product-slug>/10-implementation-plan.md` | Complete Technical Design explicitly approved |
-| UI/UX Design | `docs/process/UI_UX_DESIGN.md` | PRD and Technical Design approved; implementation plan exists |
+| UI/UX Design (Stages 3–9) | `docs/process/UI_UX_DESIGN.md` | Technical Design approved; user confirmed the implementation plan |
 | Coding & Testing | `docs/process/CODING_AND_TESTING.md` | User separately authorizes implementation |
 
 Read the relevant stage document in full before executing that stage. Also read the corresponding review reports and decision records. Follow any more restrictive stage-specific constraint.
@@ -111,6 +122,10 @@ If the profile has no product name or slug, do not invent one. Ask the user. Do 
 - Visual quality is judged on rendered output: screenshots at a narrow and a wide viewport, and measured contrast. Token validation, lint, type checking, tests, and written descriptions are necessary but never establish it. Missing rendered evidence is NOT RUN, not PASS. UI/UX specimen review uses an HTTP hub (`docs/process/UI_UX_DESIGN.md` §10). Letter **A** used on earlier lifecycle gates means pipeline continue; it is not visual approval. Visual-stop turns use option **V** and must paste `http://127.0.0.1:8765/hifi/index.html` (or the Gate 1 direction URL) in the same message.
 - Behavioral verification is judged at the primary layer named for each AC in `docs/technical/<product-slug>/09-test-strategy.md`. Typecheck, lint, and source scans are necessary but never establish an AC. Missing that layer is `NOT RUN`, not `PASS`. See `docs/process/CODING_AND_TESTING.md`.
 - A stage document may not be skipped or weakened for a project without a deviation the user has approved and recorded.
+
+### Mechanical checks
+- `scripts/process/guard.py` (Claude Code `PreToolUse` hook) blocks file-tool writes outside `docs/` and root Markdown unless the user has created `.process/coding-authorized`. Only the user creates or removes that file. It does not intercept shell commands or other tools, so it is a guard rail, not a sandbox.
+- `scripts/process/check.py` (CI) fails when a PRD acceptance criterion lacks exactly one primary layer in `09-test-strategy.md`, or when skill mirrors drift.
 
 ## 5. Gate and approval semantics
 

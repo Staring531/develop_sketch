@@ -1,13 +1,13 @@
 # UI/UX 设计工作流
 
-> 版本：3.1.0  
+> 版本：3.2.0  
 > 状态：正式工作流定义  
 > 范围：为一个已批准的产品 PRD 制定 UI/UX 规格，不包含应用实现。适用于本仓库的每个产品和项目，也适用于所有由本工作流启动的新项目（第 8 节）。  
 > 设计方式：System-First，以简报为先，以证据为准。每个产品在 `09-visual-references.md` 中记录自己的视觉简报和参考来源。
 
 ## 1. 权威依据、启动条件与启动协议
 
-仅当 PRD、Technical Design 已获批准且 Implementation Plan 已存在时，才能在用户明确要求后启动。所有参与 Agent 必须先阅读 `docs/process/DEVELOPMENT_WORKFLOW.md`、`AGENTS.md`、本文件、已批准 PRD/Decision Log、Technical Design/评审、Implementation Plan，以及相关仓库和 package 文档。
+分两段启动。第 0–2 阶段在 PRD 获批后、技术设计之前启动，不读取技术设计和实施计划。第 3–9 阶段仅在技术设计获批且用户确认实施计划后启动。若技术设计改变了 Gate 1 页面能展示的内容，须修订页面集并重新取得 **V**。两段都须用户明确要求。所有参与 Agent 必须先阅读 `docs/process/DEVELOPMENT_WORKFLOW.md`、`AGENTS.md`、本文件、已批准 PRD/Decision Log、Technical Design/评审、Implementation Plan，以及相关仓库和 package 文档。
 
 权威顺序：已批准 PRD（行为和范围）→ 已批准 Technical Design（架构和技术契约）→ 已确认 Implementation Plan（任务顺序）→ 用户批准的 UI/UX 决策（仅呈现和交互）。
 
@@ -69,7 +69,7 @@
 
 **方向。**至少提出两个方向。方向之间要在布局倾向、信息密度和表现力上不同，不能只是参考网站不同。至少有一个方向在层级、表面和色彩运用上是当代、有表现力的。不存在默认参考族。每个方向记录参考来源和归属、采用的可观察特征，以及排除的品牌元素和外来对象。覆盖信息密度、层级、布局倾向、字体方向、色彩策略、图标、表面和交互气质。
 
-**页面集。**批准前，每个方向都包含一个可打开的页面集，页面使用已批准产品实际返回的字段：
+**页面集。**批准前，每个方向都包含一个可打开的页面集，页面使用已批准 PRD 定义的字段：
 1. 主工作屏幕；
 2. 入口或表单屏幕（登录、创建或编辑）；
 3. 展示失败、破坏性操作、空状态以及等待或成功状态的重状态屏幕或面板；
@@ -211,10 +211,12 @@ flowchart TD
 ```
 
 1. Stage 4 之后，枚举范围内每个屏幕 ID，以及 `12` 要求标本的每个状态。
-2. 在 `previews/hifi/` 为每个标本写一篇静态 HTML。只用已批准产品会返回的字段。不要写应用代码，不要走 `apps/` 路由。
+2. 在 `previews/hifi/` 为每个标本写一篇静态 HTML。只用已批准 PRD 和技术设计定义的字段。不要写应用代码，不要走 `apps/` 路由。
 3. **最后**写 `hifi/index.html`，只列出已经存在的文件。在 `previews/README.md` 写启动命令。
 4. 在 `previews/` 下执行 `python3 -m http.server 8765`（或同端口的其他静态服务）。根是 `previews/`，这样 Direction、gallery、hi-fi 同一源。
 5. **视觉停下**（Stage 5 完成时，以及 Stage 8）：在提问的**同一条**消息里贴 live URL。Stage 6 截图必须来自这些 HTTP URL，禁止 `file://`。
+
+当用户访问不到 Agent 的 localhost（云端或远程会话）时，把同一个 `previews/` 根目录提供在用户能打开且有访问限制的 URL 上（端口转发、隧道或私有预览），本流程中所有写 `127.0.0.1:8765` 的地方改贴该 URL。未经用户授权不得公开发布。其他视觉停下规则不变。
 
 默认审查 URL：**`http://127.0.0.1:8765/hifi/index.html`**。Gate 1 用 `http://127.0.0.1:8765/direction-<id>/`。
 
